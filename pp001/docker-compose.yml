@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    container_name: my-whale-app-container
+    # --- ここからDNS設定を追加 ---
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    # --- ここまで ---
+    volumes:
+      # 【重要】現在のフォルダをコンテナの/workspaceに同期
+      - .:/workspace
+    # コンテナが勝手に終了しないように維持する設定
+    tty: true
+    stdin_open: true
+    deploy:
+      resources:
+        limits:
+          memory: 1gb    # PCの積載メモリが少ない場合は 1gb に変更してください
+          cpus: '1.0'    # CPUの使いすぎも防ぐ（1コア分に制限）

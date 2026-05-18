@@ -1,0 +1,18 @@
+{
+  "name": "Python 3.13 Dev Container",
+  // 使用するdocker-composeファイルを指定
+  "dockerComposeFile": "../docker-compose.yml",
+  // 接続対象のサービス名 (docker-compose.yml内の名称と一致させる)
+  "service": "app",
+  // VS Codeが開くコンテナ内のディレクトリのパス
+  "workspaceFolder": "/workspace",
+  // コンテナ内で自動インストールするVS Code拡張機能
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",        // Pythonの入力補完やデバッグ
+        "ms-python.vscode-pylance" // 高性能な型解析
+      ]
+    }
+  }
+}
